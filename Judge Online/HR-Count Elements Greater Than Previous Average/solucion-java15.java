@@ -23,6 +23,33 @@ class Result {
 
     public static int countResponseTimeRegressions(List<Integer> responseTimes) {
     // Write your code here
+        // Ini
+        int count = 0; // Count
+        int total = responseTimes.size();
+
+        if (total > 1) {
+            // Write your code here
+            // Variable
+            // Value := responseTimes
+
+            double sum = Double.valueOf(responseTimes.get(0));
+            double ave = sum;
+
+            // Process
+            // Recept value
+            for(int i = 1; i < total; i++) {
+                double val = Double.valueOf(responseTimes.get(i));
+
+                if (val > ave) {
+                    count++;
+                }
+
+                sum = sum + val;
+                ave = sum / Double.valueOf(i+1);
+            }
+        }
+
+        return count;
 
     }
 
